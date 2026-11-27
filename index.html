@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" class="cf-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="Cryptic Fear: ranked Minecraft PvP, a Java and Bedrock survival world, the store, Cryptic Launcher, and custom mods. Join at play.crypticfear.online." />
+    <link rel="icon" type="image/png" href="crypticlauncher.png" />
+    <title>Cryptic Fear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #050505;
+        --bg-panel: #0d0d0d;
+        --bg-card: #111111;
+        --bg-card-hover: #181818;
+        --border: rgba(255, 255, 255, 0.12);
+        --border-strong: rgba(255, 255, 255, 0.42);
+        --text: #ffffff;
+        --muted: #9a9a9a;
+        --silver: #d4d4d4;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        overflow-x: hidden;
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top Nav */
+      .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(5, 5, 5, 0.84);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-bar {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+        font-family: "Chakra Petch", sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 0 16px rgba(255, 255, 255, 0.18);
+      }
+
+      .cf-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .cf-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+        transition: color 0.15s ease;
+      }
+
+      .cf-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-discord {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .nav-discord:hover {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+        display: inline-block;
+      }
+
+      /* Hero Section */
+      .cf-hero {
+        position: relative;
+        padding: 84px 0 88px;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .cf-hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 65% 55% at 50% 18%, rgba(255, 255, 255, 0.12), transparent 70%),
+          radial-gradient(ellipse 85% 60% at 50% 0%, rgba(160, 160, 160, 0.12), transparent 75%);
+        pointer-events: none;
+      }
+
+      .cf-embers {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .cf-embers i {
+        position: absolute;
+        bottom: -12px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+        opacity: 0;
+        animation: emberFloat 6.5s infinite ease-in;
+      }
+
+      .cf-embers i:nth-child(1) { left: 8%; animation-delay: 0.2s; }
+      .cf-embers i:nth-child(2) { left: 17%; animation-delay: 1.8s; }
+      .cf-embers i:nth-child(3) { left: 26%; animation-delay: 3.1s; }
+      .cf-embers i:nth-child(4) { left: 37%; animation-delay: 0.9s; }
+      .cf-embers i:nth-child(5) { left: 49%; animation-delay: 2.5s; }
+      .cf-embers i:nth-child(6) { left: 58%; animation-delay: 4.0s; }
+      .cf-embers i:nth-child(7) { left: 69%; animation-delay: 1.3s; }
+      .cf-embers i:nth-child(8) { left: 78%; animation-delay: 3.6s; }
+      .cf-embers i:nth-child(9) { left: 87%; animation-delay: 0.5s; }
+      .cf-embers i:nth-child(10) { left: 94%; animation-delay: 2.9s; }
+
+      @keyframes emberFloat {
+        0% { transform: translateY(0) scale(1); opacity: 0; }
+        25% { opacity: 0.85; }
+        100% { transform: translateY(-440px) scale(0.25); opacity: 0; }
+      }
+
+      .cf-hero-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cf-hero-emblem {
+        width: 112px;
+        height: 112px;
+        border-radius: 22px;
+        object-fit: cover;
+        margin-bottom: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 36px rgba(255, 255, 255, 0.2);
+      }
+
+      .cf-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 15px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--silver);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .cf-title {
+        font-family: "Chakra Petch", sans-serif;
+        font-size: clamp(3.4rem, 9vw, 6.2rem);
+        font-weight: 700;
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 24px;
+      }
+
+      .cf-title span:first-child {
+        color: #ffffff;
+        text-shadow: 0 6px 32px rgba(0, 0, 0, 0.85);
+      }
+
+      .cf-title span:last-child {
+        background: linear-gradient(180deg, #ffffff 0%, #b8b8b8 55%, #5c5c5c 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 8px 28px rgba(255, 255, 255, 0.16));
+      }
+
+      .cf-lede {
+        max-width: 580px;
+        color: var(--muted);
+        font-size: 1.12rem;
+        margin-bottom: 36px;
+      }
+
+      /* Server IP Bar */
+      .cf-ip {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: rgba(15, 15, 15, 0.94);
+        border: 1px solid var(--border-strong);
+        padding: 8px 8px 8px 20px;
+        border-radius: 14px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 32px rgba(255, 255, 255, 0.08);
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 38px;
+      }
+
+      .cf-ip-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--muted);
+      }
+
+      .cf-ip-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffffff;
+        user-select: all;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.94rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-mono {
+        background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
+        color: #050505;
+        box-shadow: 0 4px 18px rgba(255, 255, 255, 0.22);
+      }
+
+      .btn-mono:hover {
+        background: #ffffff;
+        box-shadow: 0 6px 24px rgba(255, 255, 255, 0.35);
+      }
+
+      .cf-scroll {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: color 0.15s ease;
+      }
+
+      .cf-scroll:hover {
+        color: var(--text);
+      }
+
+      /* Where To Grid */
+      .cf-section {
+        padding: 52px 0;
+      }
+
+      .cf-h2 {
+        font-family: "Chakra Petch", sans-serif;
+        font-size: 2.1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin-bottom: 24px;
+      }
+
+      .cf-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+      }
+
+      .cf-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 220px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        text-decoration: none;
+        color: inherit;
+        overflow: hidden;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .cf-card:hover {
+        transform: translateY(-4px);
+        background: var(--bg-card-hover);
+        border-color: #ffffff;
+      }
+
+      .cf-card-badge {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        object-fit: cover;
+        opacity: 0.9;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      }
+
+      .cf-pvp {
+        grid-column: span 3;
+        background: radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.1), transparent 55%), var(--bg-card);
+      }
+
+      .cf-survival {
+        grid-column: span 3;
+        background: radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.08), transparent 55%), var(--bg-card);
+      }
+
+      .cf-store {
+        grid-column: span 2;
+        background: radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.07), transparent 55%), var(--bg-card);
+      }
+
+      .cf-launcher {
+        grid-column: span 2;
+        border-color: var(--border-strong);
+        background: radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.16), transparent 60%), #161616;
+      }
+
+      .cf-mod {
+        grid-column: span 2;
+        background: radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.07), transparent 55%), var(--bg-card);
+      }
+
+      .cf-card-kicker {
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--silver);
+        margin-bottom: 6px;
+      }
+
+      .cf-card-title {
+        display: block;
+        font-family: "Chakra Petch", sans-serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+
+      .cf-card-text {
+        display: block;
+        color: var(--muted);
+        font-size: 0.94rem;
+        margin-bottom: 24px;
+        max-width: 38ch;
+      }
+
+      .cf-card-go {
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: #ffffff;
+      }
+
+      /* Community Join Card */
+      .cf-join-inner {
+        background:
+          radial-gradient(circle at 85% 50%, rgba(255, 255, 255, 0.1), transparent 55%),
+          var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .cf-join-inner .cf-h2 {
+        margin-bottom: 6px;
+      }
+
+      .cf-join-text {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 40px 0 56px;
+        margin-top: 36px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 900px) {
+        .cf-pvp,
+        .cf-survival,
+        .cf-store,
+        .cf-launcher,
+        .cf-mod {
+          grid-column: span 6;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .cf-links {
+          display: none;
+        }
+        .cf-join-inner {
+          padding: 28px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body class="cf">
+    <div class="page">
+      <header class="site-nav" id="site-nav">
+        <nav class="nav-bar shell" aria-label="Cryptic Fear network navigation">
+          <a class="brand" href="#top" aria-label="Cryptic Fear home">
+            <img class="brand-logo" src="crypticlauncher.png" width="38" height="38" alt="Cryptic Fear Logo" />
+            <span class="brand-word">Cryptic Fear</span>
+          </a>
+          <div class="cf-links">
+            <a href="#play">PvP</a>
+            <a href="#play">Survival</a>
+            <a href="#launcher">Launcher</a>
+            <a href="#community">Community</a>
+          </div>
+          <a class="nav-discord" href="https://discord.gg/DRgt8RNxQG" target="_blank" rel="noreferrer">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="nav-discord-label">Discord</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="cf-hero">
+          <div class="cf-hero-bg" aria-hidden="true"></div>
+          <div class="cf-embers" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="shell cf-hero-inner">
+            <img class="cf-hero-emblem" src="crypticlauncher.png" width="112" height="112" alt="Cryptic Fear Emblem" />
+            <p class="cf-chip">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="cf-status">Java + Bedrock</span>
+            </p>
+            <h1 class="cf-title">
+              <span>CRYPTIC</span>
+              <span>FEAR</span>
+            </h1>
+            <p class="cf-lede">
+              One network, every way to play. Ranked PvP, a survival world to build in, and the official Cryptic Launcher built for mobile speed.
+            </p>
+            <div class="cf-ip">
+              <span class="cf-ip-label">Server IP</span>
+              <code class="cf-ip-value" id="cf-ip">play.crypticfear.online</code>
+              <button class="btn btn-mono cf-copy" type="button" id="cf-copy">
+                <span class="btn-label">Copy IP</span>
+              </button>
+            </div>
+            <a class="cf-scroll" href="#play">Choose where to go <span aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+
+        <section class="cf-section" id="play">
+          <div class="shell">
+            <h2 class="cf-h2">Where to?</h2>
+            <div class="cf-grid">
+              <a class="cf-card cf-pvp" href="#top" onclick="copyAndNotify()">
+                <span>
+                  <span class="cf-card-kicker">Ranked duels</span>
+                  <span class="cf-card-title">PvP</span>
+                  <span class="cf-card-text">Fast queues. Fair fights. No excuses. Climb the ranked ladder across competitive PvP modes.</span>
+                </span>
+                <span class="cf-card-go">Copy IP to play →</span>
+              </a>
+
+              <a class="cf-card cf-survival" href="#top" onclick="copyAndNotify()">
+                <span>
+                  <span class="cf-
