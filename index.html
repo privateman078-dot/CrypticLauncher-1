@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptic Fear</title>
+  <link rel="icon" type="image/png" href="crypticlauncher.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255,255,255,0.12), transparent 70%), #050505;
+      color: #ffffff;
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(5,5,5,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: #fff; text-decoration: none;
+      font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.2rem; text-transform: uppercase;
+    }
+    .brand img {
+      width: 36px; height: 36px; border-radius: 8px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: #9c9c9c; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .nav-links a:hover { color: #fff; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+      color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem;
+    }
+    .pill:hover { border-color: #fff; background: rgba(255,255,255,0.14); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+
+    .hero { text-align: center; padding: 80px 0 64px; }
+    .hero-logo {
+      width: 112px; height: 112px; border-radius: 22px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.35); margin-bottom: 20px;
+      box-shadow: 0 0 36px rgba(255,255,255,0.16);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
+      color: #d4d4d4; font-size: 0.84rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 {
+      font-family: "Chakra Petch", sans-serif;
+      font-size: clamp(3.2rem, 9vw, 5.8rem);
+      line-height: 0.95; text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1 span { display: block; color: #b8b8b8; }
+    .sub { max-width: 540px; margin: 0 auto 30px; color: #9c9c9c; font-size: 1.06rem; }
+
+    .ip-box {
+      display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
+      background: #0e0e0e; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 14px; padding: 8px 8px 8px 18px;
+    }
+    .ip-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9c9c9c; }
+    .ip-val { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1.02rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-w { background: #ffffff; color: #050505; }
+    .btn-w:hover { background: #e2e2e2; }
+
+    section { padding: 40px 0; }
+    h2 { font-family: "Chakra Petch", sans-serif; font-size: 2rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .card {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 200px; padding: 26px; border-radius: 18px;
+      background: #111111; border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: #fff; background: #181818; transform: translateY(-3px); }
+    .s3 { grid-column: span 3; }
+    .s2 { grid-column: span 2; }
+    .card-apk { border-color: rgba(255,255,255,0.38); background: #161616; }
+    .card-icon {
+      position: absolute; top: 18px; right: 18px; width: 54px; height: 54px;
+      border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,0.3);
+    }
+    .kicker { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #b5b5b5; margin-bottom: 6px; }
+    .title { display: block; font-family: "Chakra Petch", sans-serif; font-size: 1.55rem; margin-bottom: 8px; }
+    .desc { display: block; color: #9c9c9c; font-size: 0.92rem; margin-bottom: 20px; }
+    .go { font-weight: 700; font-size: 0.9rem; }
+
+    .join {
+      background: #0e0e0e; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 32px 36px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .join p { color: #9c9c9c; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 32px 0 48px; margin-top: 28px; color: #9c9c9c; font-size: 0.88rem;
+    }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-links a { color: #9c9c9c; text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { color: #fff; }
+
+    @media (max-width: 900px) { .s3, .s2 { grid-column: span 6; } }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="crypticlauncher.png" alt="Cryptic Fear" />
+        <span>Cryptic Fear</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#play">PvP</a>
+        <a href="#play">Survival</a>
+        <a href="#launcher">Launcher</a>
+        <a href="#community">Community</a>
+      </nav>
+      <a class="pill" href="https://discord.gg/DRgt8RNxQG" target="_blank" rel="noopener noreferrer">
+        <span class="dot"></span>
+        <span>Discord</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-logo" src="crypticlauncher.png" alt="Cryptic Fear Logo" />
+        <div class="badge"><span class="dot"></span><span>Java + Bedrock</span></div>
+        <h1>CRYPTIC<span>FEAR</span></h1>
+        <p class="sub">One network, every way to play. Ranked PvP, a survival world to build in, and the official Cryptic Launcher for Android.</p>
+        <div class="ip-box">
+          <span class="ip-label">Server IP</span>
+          <code class="ip-val" id="ip">play.crypticfear.online</code>
+          <button class="btn btn-w" type="button" id="copyBtn">Copy IP</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="play">
+      <div class="wrap">
+        <h2>Where to?</h2>
+        <div class="grid">
+          <a class="card s3 copy-card" href="#top">
+            <span>
+              <span class="kicker">Ranked duels</span>
+              <span class="title">PvP</span>
+              <span class="desc">Fast queues, fair fights, and competitive PvP modes.</span>
+            </span>
+            <span class="go">Copy IP to play →</span>
+          </a>
+          <a class="card s3 copy-card" href="#top">
+            <span>
+              <span class="kicker">Java + Bedrock</span>
+              <span class="title">Survival</span>
+              <span class="desc">Build, survive, and progress across Java and Bedrock.</span>
+            </span>
+            <span class="go">Copy IP to play →</span>
+          </a>
+          <a class="card s2" href="https://discord.gg/DRgt8RNxQG" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="kicker">Ranks · Coins · Perks</span>
+              <span class="title">Store</span>
+              <span class="desc">Ranks, coins, perks, and server cosmetics.</span>
+            </span>
+            <span class="go">Ask on Discord →</span>
+          </a>
+          <a class="card s2 card-apk" id="launcher" href="https://github.com/privateman078-dot/CrypticLauncher-1/releases/download/Cryptic/cryptic-launcher.apk">
+            <img class="card-icon" src="crypticlauncher.png" alt="" />
+            <span>
+              <span class="kicker">Android APK</span>
+              <span class="title">Cryptic Launcher</span>
+              <span class="desc">Download the Android APK launcher directly from GitHub Releases.</span>
+            </span>
+            <span class="go">Download APK ↓</span>
+          </a>
+          <a class="card s2" href="https://discord.gg/DRgt8RNxQG" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="kicker">Community &amp; Updates</span>
+              <span class="title">Discord</span>
+              <span class="desc">Patch notes, launcher updates, events, and support.</span>
+            </span>
+            <span class="go">Join server ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="wrap">
+        <div class="join">
+          <div>
+            <h2>Join the community</h2>
+            <p>Events, updates, and players. Say hi on Discord.</p>
+          </div>
+          <a class="btn btn-w" href="https://discord.gg/DRgt8RNxQG" target="_blank" rel="noopener noreferrer">Join the Discord ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top">
+        <img src="crypticlauncher.png" alt="Cryptic Fear" />
+        <span>Cryptic Fear</span>
+      </a>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+      <div class="foot-links">
+        <a href="#play">Modes</a>
+        <a href="#launcher">Launcher APK</a>
+        <a href="https://discord.gg/DRgt8RNxQG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("copyBtn");
+    const ipEl = document.getElementById("ip");
+    function copyIp() {
+      const text = ipEl.textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy IP"; }, 1800);
+    }
+    btn.addEventListener("click", copyIp);
+    document.querySelectorAll(".copy-card").forEach(el => {
+      el.addEventListener("click", e => { e.preventDefault(); copyIp(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    });
+  </script>
+</body>
+</html>
